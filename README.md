@@ -18,3 +18,52 @@ Com o `uv` instalado, execute na raiz do projeto:
 
 ```bash
 uv sync --locked
+```
+
+## Execução da Aplicação
+Para executar localmente:
+
+```bash
+uv run flask --app app run
+```
+
+Para executar no GitHub Codespaces:
+
+```bash
+uv run flask --app app run --host=0.0.0.0 --port=5000
+```
+
+## Endpoints Disponíveis
+
+| Método | Rota | Descrição | Status de Retorno |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/` | Verifica se a API está em funcionamento | `200 OK` |
+| `POST` | `/chamados` | Cadastra um novo chamado em memória | `201 Created` |
+| `GET` | `/chamados` | Lista todos os chamados cadastrados | `200 OK` |
+| `GET` | `/chamados/{id}` | Consulta um chamado específico pelo ID | `200 OK` ou `404 Not Found` |
+
+
+## Exemplo de Cadastro (`POST /chamados`)
+
+Envie uma requisição **POST** (via Postman ou ferramenta similar) para `http://localhost:5000/chamados` com o corpo (**Body > raw > JSON**):
+
+```json
+{
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media"
+}
+
+Resposta esperada (`201 Created` com `Content-Type: application/json`):
+
+```json
+{
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
+}
+```
