@@ -7,7 +7,7 @@
 **Matrícula:** 2023009600  
 
 ## Objetivo
-API REST de chamados de suporte desenvolvida com Python e Flask, utilizando `uv` para gerenciamento de ambiente e dependências. Nesta etapa, a aplicação permite cadastrar, listar e consultar chamados por identificador armazenados em memória.
+API REST de chamados de suporte desenvolvida com Python, Flask e Flasgger (Swagger 2.0), utilizando `uv` para gerenciamento de ambiente e dependências. A aplicação implementa o CRUD completo de chamados em memória.
 
 ## Pré-requisitos
 - Python 3.14+
@@ -33,6 +33,11 @@ Para executar no GitHub Codespaces:
 uv run flask --app app run --host=0.0.0.0 --port=5000
 ```
 
+## Documentação da API (Swagger / Flasgger)
+Com a aplicação em execução, acesse:
+- **Swagger UI:** `[http://127.0.0.1:5000/apidocs/](http://127.0.0.1:5000/apidocs/)`
+- **Especificação OpenAPI (Swagger 2.0 JSON):** `[http://127.0.0.1:5000/apispec_1.json](http://127.0.0.1:5000/apispec_1.json)`
+
 ## Endpoints Disponíveis
 
 | Método | Rota | Descrição | Status de Retorno |
@@ -41,31 +46,8 @@ uv run flask --app app run --host=0.0.0.0 --port=5000
 | `POST` | `/chamados` | Cadastra um novo chamado em memória | `201 Created` |
 | `GET` | `/chamados` | Lista todos os chamados cadastrados | `200 OK` |
 | `GET` | `/chamados/{id}` | Consulta um chamado específico pelo ID | `200 OK` ou `404 Not Found` |
+| `PUT` | `/chamados/{id}` | Atualiza os dados de um chamado existente | `200 OK` ou `404 Not Found` |
+| `DELETE` | `/chamados/{id}` | Remove um chamado pelo ID | `204 No Content` ou `404 Not Found` |
 
-## Exemplo de Cadastro (`POST /chamados`)
-
-Requisição via `curl`:
-
-```bash
-curl -i -X POST http://localhost:5000/chamados \
-  -H "Content-Type: application/json" \
-  -d '{
-    "titulo": "Impressora sem conexão",
-    "descricao": "A impressora do laboratório não aparece na rede.",
-    "solicitante": "Ana",
-    "prioridade": "media"
-  }'
-```
-
-Resposta esperada (`201 Created` com `Content-Type: application/json`):
-
-```json
-{
-  "id": 1,
-  "titulo": "Impressora sem conexão",
-  "descricao": "A impressora do laboratório não aparece na rede.",
-  "solicitante": "Ana",
-  "prioridade": "media",
-  "status": "aberto"
-}
-```
+## Testes Manuais
+O roteiro e os resultados dos testes manuais realizados pela Swagger UI estão registrados no arquivo [`TESTES.md`](TESTES.md).
